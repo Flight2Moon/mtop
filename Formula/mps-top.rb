@@ -1,8 +1,8 @@
 class MpsTop < Formula
   desc "Real-time Apple Silicon GPU, memory, temperature and fan monitoring"
   homepage "https://github.com/Flight2Moon/mtop"
-  url "https://github.com/Flight2Moon/mtop/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "ed719330ba1abfd70a3eb48b7e7ce73a727f8977273f697f620f8aafe04f948b"
+  url "https://github.com/Flight2Moon/mtop/archive/refs/tags/v0.1.1.tar.gz"
+  sha256 "741f41852d843a0264fd8a56842a673ea0e4a563febed89313e711336f5080f2"
   license "GPL-3.0-or-later"
 
   depends_on :macos
