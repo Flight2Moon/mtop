@@ -1265,7 +1265,18 @@ static void draw_devices(struct list_head *devices, struct nvtop_interface *inte
       mvwprintw(dev->mem_clock_info, 0, 0, "%s %uMHz", mem_label, device->dynamic_info.mem_clock_speed);
     else if (GPUINFO_DYNAMIC_FIELD_VALID(&device->dynamic_info, mem_clock_speed_max))
       mvwprintw(dev->mem_clock_info, 0, 0, "%s %uMHz", mem_label, device->dynamic_info.mem_clock_speed_max);
-    else
+    else if (GPUINFO_DYNAMIC_FIELD_VALID(&device->dynamic_info, system_total_memory) &&
+             GPUINFO_DYNAMIC_FIELD_VALID(&device->dynamic_info, system_free_memory) &&
+             device->dynamic_info.system_total_memory > 0 &&
+             device->dynamic_info.system_free_memory <= device->dynamic_info.system_total_memory) {
+      double total_gb = (double)device->dynamic_info.system_total_memory / (1024.0 * 1024.0 * 1024.0);
+      double used_gb = (double)(device->dynamic_info.system_total_memory - device->dynamic_info.system_free_memory) /
+                       (1024.0 * 1024.0 * 1024.0);
+      if (total_gb >= 100.0)
+        mvwprintw(dev->mem_clock_info, 0, 0, "RAM %3.0f/%3.0fG", used_gb, total_gb);
+      else
+        mvwprintw(dev->mem_clock_info, 0, 0, "RAM %4.1f/%2.0fG", used_gb, total_gb);
+    } else
       mvwprintw(dev->mem_clock_info, 0, 0, "%s N/A MHz", mem_label);
     mvwchgat(dev->mem_clock_info, 0, 0, 3, 0, cyan_color, NULL);
     // Only devices that report it show a memory temperature; the others keep the

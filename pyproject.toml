@@ -4,7 +4,7 @@ build-backend = "scikit_build_core.build"
 
 [project]
 name = "metal-top"
-version = "0.1.0"
+version = "0.1.1"
 description = "Real-time Apple Silicon GPU, memory, temperature and fan monitoring with the nvtop terminal UI"
 readme = "README.md"
 requires-python = ">=3.8"

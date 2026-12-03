@@ -10,5 +10,7 @@ in licenses/mtop-MIT.txt.
 
 mtop modifications, December 2026: Python wheel distribution and release build,
 command name and settings path, explicit missing-sensor and missing-GPU output,
-device-wide GPU usage and system RAM counters, an IOHID GPU thermometer fallback,
-and compatibility with the default IOKit port on macOS 11.
+device-wide GPU usage and system RAM counters, default connected line plots,
+system RAM summary in place of unavailable memory clock on unified memory Macs,
+an IOHID GPU thermometer fallback, and compatibility with the default IOKit port
+on macOS 11.

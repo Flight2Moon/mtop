@@ -59,7 +59,7 @@ brew install Flight2Moon/tap/mps-top
 Download the macOS `universal2` wheel from [GitHub Releases](https://github.com/Flight2Moon/mtop/releases) — no compiler required:
 
 ```sh
-python -m pip install ./metal_top-0.1.0-py3-none-macosx_11_0_universal2.whl
+python -m pip install ./metal_top-0.1.1-py3-none-macosx_11_0_universal2.whl
 ```
 
 ### Build from Source
