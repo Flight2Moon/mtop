@@ -3,7 +3,7 @@ requires = ["scikit-build-core>=0.11.6,<1.2"]
 build-backend = "scikit_build_core.build"
 
 [project]
-name = "mps-top"
+name = "metal-top"
 version = "0.1.0"
 description = "Real-time Apple Silicon GPU, memory, temperature and fan monitoring with the nvtop terminal UI"
 readme = "README.md"

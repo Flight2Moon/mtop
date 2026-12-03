@@ -7,15 +7,15 @@ Apple Silicon Mac에서 GPU 사용률, Metal 메모리 할당량, GPU 온도와 
 ### pip (PyPI)
 
 ```sh
-pip install mps-top
-mps-top   # 또는 mtop
+pip install metal-top
+metal-top   # 또는 mps-top / mtop
 ```
 
 ### Homebrew
 
 ```sh
 brew install Flight2Moon/tap/mps-top
-mps-top   # 또는 mtop
+metal-top   # 또는 mps-top / mtop
 ```
 
 ### GitHub 릴리스에서 직접 설치
@@ -23,8 +23,8 @@ mps-top   # 또는 mtop
 GitHub 릴리스에서 wheel을 내려받으면 컴파일러 없이 설치할 수 있습니다. [릴리스와 설치 파일](https://github.com/Flight2Moon/mtop/releases)
 
 ```sh
-python -m pip install ./mps_top-0.1.0-py3-none-macosx_11_0_universal2.whl
-mps-top   # 또는 mtop
+python -m pip install ./metal_top-0.1.0-py3-none-macosx_11_0_universal2.whl
+metal-top   # 또는 mps-top / mtop
 ```
 
 ### 소스에서 빌드
@@ -35,10 +35,10 @@ mps-top   # 또는 mtop
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install .
-mps-top   # 또는 mtop
+metal-top   # 또는 mps-top / mtop
 ```
 
-설치 시 `mps-top`과 `mtop` 두 명령어가 모두 제공됩니다. (`pip install mtop`은 기존 MongoDB 모니터를 설치하므로 `pip install mps-top`을 사용하세요. 두 패키지가 `mtop` 명령어를 공유할 수 있어 함께 쓸 경우 별도 가상환경을 권장합니다.) [기존 PyPI 프로젝트](https://pypi.org/project/mtop/)
+설치 시 `metal-top`, `mps-top`, `mtop` 세 명령어가 모두 제공됩니다. (`pip install mtop`은 기존 MongoDB 모니터를 설치하므로 `pip install metal-top`을 사용하세요. 두 패키지가 `mtop` 명령어를 공유할 수 있어 함께 쓸 경우 별도 가상환경을 권장합니다.) [기존 PyPI 프로젝트](https://pypi.org/project/mtop/)
 
 ## 사용법
 
@@ -81,6 +81,6 @@ MACOSX_DEPLOYMENT_TARGET=11.0 ARCHFLAGS="-arch arm64 -arch x86_64" python -m bui
 
 `dist/`에 설치용 wheel과 해당 버전의 전체 소스 배포본이 생성됩니다. Apple 백엔드 테스트는 GoogleTest가 설치된 Mac에서 `cmake -S . -B build -DMTOP_BUILD_TESTS=ON`, `cmake --build build`, `ctest --test-dir build --output-on-failure` 순서로 실행합니다.
 
-첫 PyPI 배포에는 프로젝트 소유자의 Trusted Publisher 연결이 필요합니다. PyPI에서 패키지명 `mps-top`, GitHub 소유자 `Flight2Moon`, 저장소명 `mtop`, 워크플로 파일 `release.yml`, 환경 `pypi`를 등록하세요. 이후 `pyproject.toml` 버전과 일치하는 태그(예: `v0.1.0`)를 푸시하거나 GitHub Actions의 **Build and publish mtop → Run workflow**에서 `main`을 선택하면, 워크플로가 테스트를 실행하고 검증된 동일한 파일을 GitHub Releases와 PyPI에 배포합니다. [PyPI Trusted Publishing 설정](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/)
+첫 PyPI 배포에는 프로젝트 소유자의 Trusted Publisher 연결이 필요합니다. PyPI에서 패키지명 `metal-top`, GitHub 소유자 `Flight2Moon`, 저장소명 `mtop`, 워크플로 파일 `release.yml`, 환경 `pypi`를 등록하세요. 이후 `pyproject.toml` 버전과 일치하는 태그(예: `v0.1.0`)를 푸시하거나 GitHub Actions의 **Build and publish mtop → Run workflow**에서 `main`을 선택하면, 워크플로가 테스트를 실행하고 검증된 동일한 파일을 GitHub Releases와 PyPI에 배포합니다. [PyPI Trusted Publishing 설정](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/)
 
 nvtop 원본 커밋, 저작권과 변경 사항은 [NOTICE](NOTICE)에, GPL 전문은 [LICENSE](LICENSE)에 있습니다.

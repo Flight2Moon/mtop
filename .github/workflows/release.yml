@@ -64,7 +64,9 @@ jobs:
           mtop --help
           mps-top --version
           mps-top --help
-          for bin in mtop mps-top; do
+          metal-top --version
+          metal-top --help
+          for bin in mtop mps-top metal-top; do
             archs="$(lipo -archs "$(command -v "$bin")")"
             printf '%s\n' "$archs" | grep -qw arm64
             printf '%s\n' "$archs" | grep -qw x86_64

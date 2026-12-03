@@ -41,9 +41,11 @@ add_custom_command(TARGET mtop POST_BUILD
 if(SKBUILD)
   install(TARGETS mtop RUNTIME DESTINATION "${SKBUILD_SCRIPTS_DIR}")
   install(PROGRAMS "$<TARGET_FILE:mtop>" DESTINATION "${SKBUILD_SCRIPTS_DIR}" RENAME mps-top)
+  install(PROGRAMS "$<TARGET_FILE:mtop>" DESTINATION "${SKBUILD_SCRIPTS_DIR}" RENAME metal-top)
 else()
   install(TARGETS mtop RUNTIME DESTINATION bin)
   install(CODE "execute_process(COMMAND \"${CMAKE_COMMAND}\" -E create_symlink mtop \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/bin/mps-top\")")
+  install(CODE "execute_process(COMMAND \"${CMAKE_COMMAND}\" -E create_symlink mtop \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/bin/metal-top\")")
 endif()
 
 option(MTOP_BUILD_TESTS "Build nvtop's Apple backend tests (requires GoogleTest)" OFF)
