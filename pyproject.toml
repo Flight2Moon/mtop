@@ -1,0 +1,26 @@
+[build-system]
+requires = ["scikit-build-core>=0.11.6,<1.2"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "mps-top"
+version = "0.1.0"
+description = "Real-time Apple Silicon GPU, memory, temperature and fan monitoring with the nvtop terminal UI"
+readme = "README.md"
+requires-python = ">=3.8"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE", "NOTICE", "licenses/*.txt"]
+keywords = ["apple-silicon", "metal", "mps", "gpu", "nvtop"]
+classifiers = ["Environment :: Console :: Curses", "Operating System :: MacOS :: MacOS X"]
+
+[project.urls]
+Repository = "https://github.com/Flight2Moon/mtop"
+Releases = "https://github.com/Flight2Moon/mtop/releases"
+Issues = "https://github.com/Flight2Moon/mtop/issues"
+
+[tool.scikit-build]
+minimum-version = "0.11.6"
+install.strip = false
+wheel.py-api = "py3"
+wheel.packages = []
+sdist.exclude = [".github", "build", "dist", ".venv"]

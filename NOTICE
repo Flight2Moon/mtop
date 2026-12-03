@@ -1,0 +1,14 @@
+mtop packages the macOS monitoring backend and terminal interface of nvtop.
+Source: https://github.com/Syllo/nvtop/tree/6c36bb7eadf77dbee21d23cfc5ae9f147f054372
+The Apple telemetry in this revision includes changes after release 3.4.0.
+
+The source files under vendor/nvtop retain their authors' copyright and
+license notices, including those for uthash, inih, and the linked-list header.
+The combined work is distributed under GPL-3.0-or-later. See LICENSE.
+The original mtop repository's MIT license and copyright notice are preserved
+in licenses/mtop-MIT.txt.
+
+mtop modifications, December 2026: Python wheel distribution and release build,
+command name and settings path, explicit missing-sensor and missing-GPU output,
+device-wide GPU usage and system RAM counters, an IOHID GPU thermometer fallback,
+and compatibility with the default IOKit port on macOS 11.
